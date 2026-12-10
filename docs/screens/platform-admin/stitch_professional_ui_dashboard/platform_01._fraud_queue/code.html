@@ -1,0 +1,427 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraud &amp; Duplicate-Proof Queue — GreenLoop Platform Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E5631',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F8C1',
+        'on-success-container': '#131F00',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'light-primary': '#293711',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3F4E26',
+        'light-on-primary-container': '#E5F8C1',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#472843',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD7F4',
+        'light-on-tertiary-container': '#2D112A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C18',
+        'light-surface': '#FBF9F3',
+        'light-surface-dim': '#DBDAD4',
+        'light-surface-bright': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4ED',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DC',
+        'light-on-surface': '#1B1C18',
+        'light-surface-variant': '#E2E4D6',
+        'light-on-surface-variant': '#45483E',
+        'light-outline': '#76786D',
+        'light-outline-variant': '#C6C8BA',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EA',
+        'light-inverse-primary': '#BBCD9A',
+        'dark-primary': '#BBCD9A',
+        'dark-on-primary': '#27350F',
+        'dark-primary-container': '#3F4E26',
+        'dark-on-primary-container': '#E5F8C1',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#E6B9DB',
+        'dark-on-tertiary': '#452640',
+        'dark-tertiary-container': '#603E5A',
+        'dark-on-tertiary-container': '#FFD7F4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E4E2DC',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#393935',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C18',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DC',
+        'dark-surface-variant': '#45483E',
+        'dark-on-surface-variant': '#C6C8BA',
+        'dark-outline': '#8F9286',
+        'dark-outline-variant': '#45483E',
+        'dark-inverse-surface': '#E4E2DC',
+        'dark-inverse-on-surface': '#30312D',
+        'dark-inverse-primary': '#546439',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Platform Admin Sidebar -->
+    <aside class="w-64 min-h-[1024px] bg-light-surface-container-low border-r border-light-outline-variant p-4 flex flex-col justify-between shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2 pt-1">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDQgMzYwIDM1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHcmVlbkxvb3AgbG9nbyBtYXJrIj4KICA8cmVjdCB4PSI2MCIgeT0iNCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIzNTYiIHJ4PSIxODAiIGZpbGw9IiNGNEVGRTMiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MCwwKSI+CiAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxRTVCM0UiIHN0cm9rZS13aWR0aD0iMjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2MCA5NiBBMTIwIDEyMCAwIDEgMSAxNDAgOTYiLz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0MCw5NikiPgogICAgICA8cGF0aCBkPSJNMCAwIEMtMzIgLTIwIC0zNCAtNTYgMCAtODIgQzM0IC01NiAzMiAtMjAgMCAwIFoiIGZpbGw9IiM2REJFNUEiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjRFRkUzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTAgLTQgTDAgLTYwIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt="GreenLoop logo" class="w-9 h-9 rounded-full object-contain border border-light-outline-variant shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">GreenLoop</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Platform Admin</span>
+          </div>
+        </div>
+
+        <nav aria-label="Platform Admin navigation" class="flex flex-col gap-1">
+          <a href="../platform-fraud-queue/PlatformFraudQueue.html" aria-current="page" class="flex items-center justify-between px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">gpp_maybe</span><span>Fraud Queue</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm shrink-0">12</span>
+          </a>
+          <a href="../platform-emission-factors/PlatformEmissionFactors.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+            <span>Emission Factors</span>
+          </a>
+          <a href="../platform-content-moderation/PlatformContentModeration.html" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span><span>Moderation</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm shrink-0">4</span>
+          </a>
+          <a href="../platform-brand-approval/PlatformBrandApproval.html" class="flex items-center justify-between px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="flex items-center gap-3"><span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span><span>Brand Approval</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container-high text-light-on-surface font-mono text-mono-sm shrink-0">2</span>
+          </a>
+          <a href="../platform-audit-log/PlatformAuditLog.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span>Audit Log</span>
+          </a>
+          <a href="../platform-health/PlatformHealth.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">monitoring</span>
+            <span>Platform Health</span>
+          </a>
+          <a href="../platform-feature-flags/PlatformFeatureFlags.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">toggle_on</span>
+            <span>Feature Flags</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-md bg-light-surface-container p-3 border border-light-outline-variant flex items-start gap-2">
+        <span class="material-symbols-outlined text-title-md text-light-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">All admin decisions are recorded in the immutable audit log.</span>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="px-8 py-4 border-b border-light-outline-variant bg-light-surface flex items-center justify-between gap-4">
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Fraud &amp; duplicate-proof queue</h1>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Platform Super Admin • Trust &amp; Safety Operations</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">policy</span>
+            <span>Decision is logged</span>
+          </span>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-surface-container border border-light-outline-variant font-label text-label-sm text-light-on-surface shrink-0">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>Aarav • Super Admin</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="p-8 flex flex-col gap-gutter-xl max-w-6xl">
+        <!-- Top KPI Row -->
+        <section class="grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+          <article class="rounded-xl bg-light-surface-container-lowest p-5 border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Flagged events open</span>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">4 high risk</span>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-5 border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Duplicate photo hash</span>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">5</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">SHA-256 exact match</span>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-5 border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Velocity triggers</span>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">4</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">&gt;3 actions/day rule</span>
+          </article>
+          <article class="rounded-xl bg-light-surface-container-lowest p-5 border border-light-outline-variant shadow-sm flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Avg review SLA</span>
+            <span data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface tabular-nums">14m</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-success">Target &lt;30m</span>
+          </article>
+        </section>
+
+        <!-- Filter + Action Bar -->
+        <section class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="filterFlags(&#39;all&#39;, this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">All (4)</button>
+            <button type="button" onclick="filterFlags(&#39;hash&#39;, this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm shrink-0">Duplicate hash</button>
+            <button type="button" onclick="filterFlags(&#39;velocity&#39;, this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm shrink-0">Velocity (&gt;3/day)</button>
+            <button type="button" onclick="filterFlags(&#39;repeat&#39;, this)" class="filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm shrink-0">Repeat product (30d)</button>
+          </div>
+          <button type="button" onclick="reviewSelected()" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container shrink-0">Review selected</button>
+        </section>
+
+        <!-- Queue + Inspector -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <div class="lg:col-span-2 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="py-3 px-4 w-10"><input type="checkbox" aria-label="Select all flagged events" class="rounded border-light-outline text-light-primary focus:ring-light-primary"></th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Event / Rule</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">User &amp; Product</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant">Risk</th>
+                  <th class="py-3 px-4 font-label text-label-sm text-light-on-surface-variant text-right">Inspect</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant">
+                <tr data-rule="hash" class="flag-row bg-light-surface-container-low/60">
+                  <td class="py-3.5 px-4"><input type="checkbox" checked aria-label="Select EVT-9041" class="flag-check rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-sm text-light-on-surface">EVT-9041</span>
+                      <span class="font-body text-body-md text-light-on-surface font-medium">Duplicate photo hash</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">SHA-256: 8f9a…c21d</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface">U-4812</span>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Washing Machine X200</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">High</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="selectEvent(&#39;EVT-9041&#39;,&#39;Duplicate photo hash (SHA-256: 8f9a…c21d)&#39;,&#39;U-4812&#39;,&#39;Washing Machine X200&#39;,&#39;Matches EVT-8812 submitted 9 days ago&#39;)" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm border border-light-outline-variant shrink-0">Open</button>
+                  </td>
+                </tr>
+                <tr data-rule="velocity" class="flag-row">
+                  <td class="py-3.5 px-4"><input type="checkbox" aria-label="Select EVT-9038" class="flag-check rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-sm text-light-on-surface">EVT-9038</span>
+                      <span class="font-body text-body-md text-light-on-surface font-medium">Velocity: 5 actions today</span>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Exceeds &gt;3/day threshold</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface">U-2190</span>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">EcoDryer D40</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm shrink-0">High</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="selectEvent(&#39;EVT-9038&#39;,&#39;Velocity: 5 actions today (&gt;3/day rule)&#39;,&#39;U-2190&#39;,&#39;EcoDryer D40&#39;,&#39;5 repair/reuse logs submitted within 38 minutes&#39;)" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm border border-light-outline-variant shrink-0">Open</button>
+                  </td>
+                </tr>
+                <tr data-rule="repeat" class="flag-row">
+                  <td class="py-3.5 px-4"><input type="checkbox" aria-label="Select EVT-9034" class="flag-check rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-sm text-light-on-surface">EVT-9034</span>
+                      <span class="font-body text-body-md text-light-on-surface font-medium">Same product twice in 30 days</span>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Serial NH-88219-P2</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface">U-7741</span>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">NordicAir Purifier P2</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Medium</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="selectEvent(&#39;EVT-9034&#39;,&#39;Same product twice in 30 days&#39;,&#39;U-7741&#39;,&#39;NordicAir Purifier P2&#39;,&#39;Second repair claim on serial NH-88219-P2 within 14 days&#39;)" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm border border-light-outline-variant shrink-0">Open</button>
+                  </td>
+                </tr>
+                <tr data-rule="hash" class="flag-row">
+                  <td class="py-3.5 px-4"><input type="checkbox" aria-label="Select EVT-9029" class="flag-check rounded border-light-outline text-light-primary focus:ring-light-primary"></td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-mono text-mono-sm text-light-on-surface">EVT-9029</span>
+                      <span class="font-body text-body-md text-light-on-surface font-medium">Near-duplicate image perceptual hash</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant">Hamming distance: 2</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <div class="flex flex-col">
+                      <span class="font-body text-body-md text-light-on-surface">U-1094</span>
+                      <span class="font-label text-label-sm text-light-on-surface-variant">Laptop L14</span>
+                    </div>
+                  </td>
+                  <td class="py-3.5 px-4">
+                    <span class="inline-flex px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Medium</span>
+                  </td>
+                  <td class="py-3.5 px-4 text-right">
+                    <button type="button" onclick="selectEvent(&#39;EVT-9029&#39;,&#39;Near-duplicate image perceptual hash&#39;,&#39;U-1094&#39;,&#39;Laptop L14&#39;,&#39;Cropped copy of EVT-8902 photo&#39;)" class="px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm border border-light-outline-variant shrink-0">Open</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Inspector Card -->
+          <aside class="rounded-xl bg-light-surface-container-lowest p-5 border border-light-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <span id="insp-id" class="font-mono text-mono-sm px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface">EVT-9041</span>
+              <span class="font-label text-label-sm text-light-secondary">Pending decision</span>
+            </div>
+            <h2 id="insp-title" class="font-headline text-title-lg text-light-on-surface">Duplicate photo hash (SHA-256: 8f9a…c21d)</h2>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3k3TIOXDXz6P5Sx_PTn96rBvKAE1mLqyJXTJklMRsJ7UUV7BSc9Hbh5VQOXpU2crLGO7m2SiMaiU_J0CWKSs3lPAejHsBbxvf2GyW0kvMnzFOQXm2WjX5gBLW-vQEcWG27SN7TQYmnaf_MLYSkYHlYiw8Iv-jeXwk-8I4Ja5LJP8_GyBQnz9KrA5aEel1uFjfLDGABUdaw2D3xm7f0xTNYUblIUbFmNxXpf_S83Gc7Db-crzYA8nFMvZBq8M" alt="Submitted proof photo for inspection" class="w-full h-40 object-cover rounded-lg border border-light-outline-variant">
+            <div class="rounded-lg bg-light-surface-container-low p-3 border border-light-outline-variant flex flex-col gap-1">
+              <span id="insp-meta" class="font-label text-label-sm text-light-on-surface">User U-4812 • Washing Machine X200</span>
+              <span id="insp-detail" class="font-body text-body-md text-light-on-surface-variant">Matches EVT-8812 submitted 9 days ago</span>
+            </div>
+            <div class="flex flex-col gap-2 pt-1">
+              <button type="button" onclick="logDecision(&#39;Rejected &amp; revoked points&#39;)" class="w-full py-2.5 px-4 rounded-full bg-light-error text-light-on-error font-label text-label-lg">Reject &amp; revoke points</button>
+              <button type="button" onclick="logDecision(&#39;Approved &amp; cleared flag&#39;)" class="w-full py-2.5 px-4 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">Approve &amp; clear flag</button>
+            </div>
+            <div id="decision-toast" class="hidden rounded-lg bg-success-container text-on-success-container px-3 py-2 font-label text-label-sm">
+              Decision recorded in audit log.
+            </div>
+            <p class="font-label text-label-sm text-light-on-surface-variant flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock_clock</span>
+              <span>Decision is logged with actor ID and timestamp.</span>
+            </p>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function filterFlags(rule, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm shrink-0';
+      });
+      btn.className = 'filter-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0';
+      document.querySelectorAll('.flag-row').forEach(row => {
+        row.classList.toggle('hidden', rule !== 'all' && row.dataset.rule !== rule);
+      });
+    }
+    function selectEvent(id, title, user, product, detail) {
+      document.getElementById('insp-id').textContent = id;
+      document.getElementById('insp-title').textContent = title;
+      document.getElementById('insp-meta').textContent = 'User ' + user + ' • ' + product;
+      document.getElementById('insp-detail').textContent = detail;
+      document.getElementById('decision-toast').classList.add('hidden');
+    }
+    function logDecision(action) {
+      const id = document.getElementById('insp-id').textContent;
+      const toast = document.getElementById('decision-toast');
+      toast.textContent = id + ': ' + action + ' — decision logged.';
+      toast.classList.remove('hidden');
+    }
+    function reviewSelected() {
+      const checked = document.querySelectorAll('.flag-check:checked').length;
+      const toast = document.getElementById('decision-toast');
+      toast.textContent = 'Opened batch review for ' + checked + ' selected event(s).';
+      toast.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>

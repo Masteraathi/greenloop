@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Impact — GreenLoop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1E5631',
+        'on-success': '#FFFFFF',
+        'success-container': '#E5F8C1',
+        'on-success-container': '#131F00',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE5',
+        'on-warning-container': '#331200',
+        'light-primary': '#293711',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#3F4E26',
+        'light-on-primary-container': '#E5F8C1',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#532200',
+        'light-tertiary': '#472843',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD7F4',
+        'light-on-tertiary-container': '#2D112A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FBF9F3',
+        'light-on-background': '#1B1C18',
+        'light-surface': '#FBF9F3',
+        'light-surface-dim': '#DBDAD4',
+        'light-surface-bright': '#FBF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4ED',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EAE8E2',
+        'light-surface-container-highest': '#E4E2DC',
+        'light-on-surface': '#1B1C18',
+        'light-surface-variant': '#E2E4D6',
+        'light-on-surface-variant': '#45483E',
+        'light-outline': '#76786D',
+        'light-outline-variant': '#C6C8BA',
+        'light-inverse-surface': '#30312D',
+        'light-inverse-on-surface': '#F2F1EA',
+        'light-inverse-primary': '#BBCD9A',
+        'dark-primary': '#BBCD9A',
+        'dark-on-primary': '#27350F',
+        'dark-primary-container': '#3F4E26',
+        'dark-on-primary-container': '#E5F8C1',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#E6B9DB',
+        'dark-on-tertiary': '#452640',
+        'dark-tertiary-container': '#603E5A',
+        'dark-on-tertiary-container': '#FFD7F4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E4E2DC',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#393935',
+        'dark-surface-container-lowest': '#0E0F0B',
+        'dark-surface-container-low': '#1B1C18',
+        'dark-surface-container': '#1F201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#343531',
+        'dark-on-surface': '#E4E2DC',
+        'dark-surface-variant': '#45483E',
+        'dark-on-surface-variant': '#C6C8BA',
+        'dark-outline': '#8F9286',
+        'dark-outline-variant': '#45483E',
+        'dark-inverse-surface': '#E4E2DC',
+        'dark-inverse-on-surface': '#30312D',
+        'dark-inverse-primary': '#546439',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@500;600&amp;family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-md mx-auto flex flex-col justify-between px-page-margin pt-4 pb-24 gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Minimal Top Bar (Destination Shell) -->
+    <header class="flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjYwIDQgMzYwIDM1NiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJHcmVlbkxvb3AgbG9nbyBtYXJrIj4KICA8cmVjdCB4PSI2MCIgeT0iNCIgd2lkdGg9IjM2MCIgaGVpZ2h0PSIzNTYiIHJ4PSIxODAiIGZpbGw9IiNGNEVGRTMiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MCwwKSI+CiAgICA8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxRTVCM0UiIHN0cm9rZS13aWR0aD0iMjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTI2MCA5NiBBMTIwIDEyMCAwIDEgMSAxNDAgOTYiLz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0MCw5NikiPgogICAgICA8cGF0aCBkPSJNMCAwIEMtMzIgLTIwIC0zNCAtNTYgMCAtODIgQzM0IC01NiAzMiAtMjAgMCAwIFoiIGZpbGw9IiM2REJFNUEiLz4KICAgICAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjRFRkUzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTAgLTQgTDAgLTYwIi8+CiAgICA8L2c+CiAgPC9nPgo8L3N2Zz4K" alt="GreenLoop logo" class="w-8 h-8 rounded-full object-contain border border-light-outline-variant">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface tracking-tight">GreenLoop</span>
+      </div>
+      <a href="../rewards/Rewards.html" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums">
+        <span class="material-symbols-outlined text-label-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stars</span>
+        <span data-design-text-token="mono-sm">480 pts</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg">
+      <!-- Hero Impact Card -->
+      <article data-component-id="card-impact-hero" data-component-type="card" data-component-variant="filled" class="rounded-xl bg-light-primary-container text-light-on-primary-container p-5 shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm opacity-90">CO2e saved this month</span>
+            <span data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile tabular-nums">12.4 kg</span>
+          </div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm">Verified only</span>
+          </span>
+        </div>
+
+        <button id="calc-toggle" type="button" aria-expanded="false" class="inline-flex items-center gap-1.5 font-label text-label-sm underline underline-offset-2 text-left hover:opacity-90">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">info</span>
+          <span data-design-text-token="label-sm">How was this calculated?</span>
+        </button>
+
+        <div id="calc-details" class="hidden rounded-md bg-light-primary/60 p-3 text-light-on-primary flex flex-col gap-1">
+          <p data-design-text-token="label-sm" class="font-label text-label-sm">Server-side calculation (v2026.1):</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm opacity-95">Cold wash: (kWh hot − kWh cold) × grid factor</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm opacity-95">Repair: embodied CO2e × (1 − repair share)</p>
+        </div>
+      </article>
+
+      <!-- Quick Links to Proofs, Rewards & Share Card -->
+      <section class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../proof-status/ProofStatus.html" class="rounded-xl bg-light-surface-container-lowest p-4 border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Proof status</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">1 flagged item</span>
+        </a>
+        <a href="../share-impact-card/ShareImpactCard.html" class="rounded-xl bg-light-surface-container-lowest p-4 border border-light-outline-variant hover:bg-light-surface-container-low flex flex-col gap-1">
+          <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">ios_share</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Share impact</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Export card</span>
+        </a>
+      </section>
+
+      <!-- Breakdown -->
+      <section class="rounded-xl bg-light-surface-container-lowest p-4 border border-light-outline-variant flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Verified breakdown</h2>
+        <div class="flex items-center justify-between py-2 border-b border-light-outline-variant">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Repair • X200</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">8.2 kg CO2e</span>
+        </div>
+        <div class="flex items-center justify-between py-2">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cold Wash • 30°C</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">4.2 kg CO2e</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Bottom Dock (4-Tab Destination Shell) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[358px] z-30">
+      <div class="rounded-full bg-light-surface-container-lowest/95 border border-light-outline-variant shadow-md px-1.5 py-1.5 grid grid-cols-4 gap-1">
+        <a href="../scan-qr/ScanQR.html" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-sm">Scan</span>
+        </a>
+        <a href="../feed/Feed.html" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">dynamic_feed</span>
+          <span data-design-text-token="label-sm">Feed</span>
+        </a>
+        <a href="../my-impact/MyImpact.html" aria-current="page" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">eco</span>
+          <span data-design-text-token="label-sm">Impact</span>
+        </a>
+        <a href="../my-profile/MyProfile.html" class="flex flex-col items-center justify-center py-1.5 px-2 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+          <span data-design-text-token="label-sm">Profile</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+  <script>
+    (function () {
+      var toggle = document.getElementById('calc-toggle');
+      var details = document.getElementById('calc-details');
+      if (toggle && details) {
+        toggle.addEventListener('click', function () {
+          var isHidden = details.classList.contains('hidden');
+          details.classList.toggle('hidden');
+          toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
