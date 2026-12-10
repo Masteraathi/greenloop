@@ -1,0 +1,21 @@
+version,factor_key,scope_unit,value,note
+v2025.4,grid:IN,kg CO2e/kWh,0.72,Baseline 2025 CEA India grid factor
+v2025.4,grid:US,kg CO2e/kWh,0.38,US EPA eGRID 2025
+v2025.4,grid:EU,kg CO2e/kWh,0.24,EU average electricity grid
+v2025.4,grid:DEFAULT,kg CO2e/kWh,0.45,Global fallback grid factor
+v2025.4,transport:fast,kg CO2e/tonne-km,0.60,Express air/road freight correction
+v2025.4,transport:slow,kg CO2e/tonne-km,0.06,Consolidated ground/rail freight
+v2025.4,material:virgin,kg CO2e/kg,2.00,Virgin polymer & alloy baseline
+v2025.4,material:recycled,kg CO2e/kg,0.48,Post-consumer recycled resin/alloy
+v2025.4,repair:appliance_base,kg CO2e/event,18.00,Major appliance repair offset
+v2025.4,recycle:ewaste_metal,kg CO2e/kg,4.10,Certified e-waste recovery
+v2026.1,grid:IN,kg CO2e/kWh,0.70,India electricity grid (CEA 2026)
+v2026.1,grid:US,kg CO2e/kWh,0.37,US electricity grid (2026)
+v2026.1,grid:EU,kg CO2e/kWh,0.22,EU electricity grid (2026)
+v2026.1,grid:DEFAULT,kg CO2e/kWh,0.42,Global fallback grid factor
+v2026.1,transport:fast,kg CO2e/tonne-km,0.60,Express air/road freight
+v2026.1,transport:slow,kg CO2e/tonne-km,0.05,Consolidated slow ground/rail freight
+v2026.1,material:virgin,kg CO2e/kg,2.00,Virgin polymer & alloy baseline
+v2026.1,material:recycled,kg CO2e/kg,0.45,Certified recycled polymer/alloy
+v2026.1,repair:appliance_base,kg CO2e/event,18.50,Major appliance repair offset
+v2026.1,recycle:ewaste_metal,kg CO2e/kg,4.20,Certified e-waste recovery

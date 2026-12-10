@@ -1,0 +1,38 @@
+services:
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://greenloop:greenloop@db:5432/greenloop
+      STORAGE_BACKEND: local
+      SECRET_KEY: change-me-in-production
+    depends_on:
+      - db
+
+  web:
+    build:
+      context: ../web-dashboard
+      dockerfile: ../infra/Dockerfile.web
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: greenloop
+      POSTGRES_PASSWORD: greenloop
+      POSTGRES_DB: greenloop
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

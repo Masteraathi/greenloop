@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "greenloop-emission-engine"
+version = "0.1.0"
+description = "Versioned avoided-emissions and reward calculation engine for GreenLoop"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+include = ["emission_engine*"]
+
+[tool.setuptools.package-data]
+emission_engine = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
