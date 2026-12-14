@@ -1,12 +1,13 @@
-import type { Metadata } from 'next';
-import './globals.css';
+import type { Metadata } from "next";
+import "./globals.css";
+import { GreenLoopProvider } from "@/lib/greenloop-context";
 
 export const metadata: Metadata = {
-  title: 'GreenLoop — Brand & Platform Admin',
-  description: 'Verified circularity, Scope 3 ESG reporting, and fraud/factor governance.',
+  title: "GreenLoop — Brand & Platform Admin",
+  description: "Sustainability verification, Scope 3 ESG reporting, and Trust & Safety operations powered by Supabase.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <head>
@@ -19,7 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="bg-light-surface text-light-on-surface font-body antialiased">{children}</body>
+      <body className="bg-light-surface text-light-on-surface font-body antialiased">
+        <GreenLoopProvider>{children}</GreenLoopProvider>
+      </body>
     </html>
   );
 }

@@ -1,6 +1,55 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@theme {
+  --color-success: #1E5631;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E5F8C1;
+  --color-on-success-container: #131F00;
+  --color-warning: #9B4500;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFEDE5;
+  --color-on-warning-container: #331200;
+
+  --color-light-primary: #293711;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #3F4E26;
+  --color-light-on-primary-container: #E5F8C1;
+  --color-light-secondary: #9B4500;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFDBCA;
+  --color-light-on-secondary-container: #532200;
+  --color-light-tertiary: #472843;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #FFD7F4;
+  --color-light-on-tertiary-container: #2D112A;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+
+  --color-light-background: #FBF9F3;
+  --color-light-on-background: #1B1C18;
+  --color-light-surface: #FBF9F3;
+  --color-light-surface-dim: #DBDAD4;
+  --color-light-surface-bright: #FBF9F3;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F5F4ED;
+  --color-light-surface-container: #F0EEE8;
+  --color-light-surface-container-high: #EAE8E2;
+  --color-light-surface-container-highest: #E4E2DC;
+  --color-light-on-surface: #1B1C18;
+  --color-light-surface-variant: #E2E4D6;
+  --color-light-on-surface-variant: #45483E;
+  --color-light-outline: #76786D;
+  --color-light-outline-variant: #C6C8BA;
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-headline: "Outfit", system-ui, sans-serif;
+  --font-title: "DM Sans", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-label: "DM Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
 
 .material-symbols-outlined {
   display: inline-block;
@@ -12,4 +61,16 @@
   white-space: nowrap;
   direction: ltr;
   vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+@media print {
+  aside,
+  .no-print {
+    display: none !important;
+  }
 }

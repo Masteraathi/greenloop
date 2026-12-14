@@ -1,77 +1,110 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { BrandShell } from '@/components/BrandShell';
-import { apiFetch } from '@/lib/api';
+import React, { useEffect, useState } from "react";
+import { AdminShell } from "@/components/AdminShell";
+import { useGreenLoop } from "@/lib/greenloop-context";
 
-export default function BrandRulesPage() {
-  const [rules, setRules] = useState<Record<string, Record<string, unknown>>>({
-    repair: { require_photo: true, allow_self_report: true },
-    return_recycle: { require_photo: true, require_dropoff_receipt: true },
-    cold_wash: { require_photo: false, max_daily: 2 },
-    slow_delivery: { require_photo: false },
-  });
+export default function BrandVerificationRulesPage() {
+  const { rules, saveVerificationRules } = useGreenLoop();
+  const [draft, setDraft] = useState(rules);
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    apiFetch<{ verification_rules: Record<string, Record<string, unknown>> }>('/brand/settings')
-      .then((res) => {
-        if (res.verification_rules && Object.keys(res.verification_rules).length > 0) {
-          setRules(res.verification_rules);
-        }
-      })
-      .catch(() => {});
-  }, []);
+    setDraft(rules);
+  }, [rules]);
 
-  async function save() {
-    setSaved(false);
-    await apiFetch('/brand/verification-rules', {
-      method: 'PUT',
-      body: JSON.stringify({ settings: rules }),
-    });
+  const handleSave = async () => {
+    await saveVerificationRules(draft);
     setSaved(true);
-  }
+    setTimeout(() => setSaved(false), 2500);
+  };
 
   return (
-    <BrandShell title="Verification rules" subtitle="Configure proof requirements per circular action">
+    <AdminShell
+      portal="brand"
+      title="Verification rules"
+      subtitle="Configure proof requirements per consumer action"
+      headerAction={
+        draft.length > 0 ? (
+          <button
+            type="button"
+            onClick={handleSave}
+            className="px-5 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-[13px] font-semibold hover:bg-light-primary-container"
+          >
+            Save rules
+          </button>
+        ) : undefined
+      }
+    >
       {saved && (
-        <div className="rounded-xl bg-success-container text-on-success-container px-4 py-3 text-sm font-label">
-          Saved verification rules.
+        <div className="rounded-xl bg-success-container text-on-success-container px-4 py-3 font-label text-[13px] font-semibold">
+          Verification rules saved.
         </div>
       )}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {Object.entries(rules).map(([action, cfg]) => (
-          <section
-            key={action}
-            className="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-3"
-          >
-            <h2 className="font-headline text-lg font-semibold capitalize">{action.replace('_', ' / ')}</h2>
-            <label className="flex items-center justify-between text-sm">
-              <span>Require photo / video proof for Tier 2</span>
-              <input
-                type="checkbox"
-                checked={Boolean(cfg.require_photo)}
-                onChange={(e) =>
-                  setRules((prev) => ({
-                    ...prev,
-                    [action]: { ...prev[action], require_photo: e.target.checked },
-                  }))
-                }
-                className="rounded text-light-primary"
-              />
-            </label>
-          </section>
-        ))}
-      </div>
-      <div>
-        <button
-          type="button"
-          onClick={save}
-          className="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-sm font-semibold"
-        >
-          Save rules
-        </button>
-      </div>
-    </BrandShell>
+
+      {draft.length === 0 ? (
+        <div className="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-8 text-center text-light-on-surface-variant">
+          No verification rules configured yet.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {draft.map((rule, idx) => (
+            <article key={rule.id} className="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div className="flex items-center justify-between">
+                <h2 className="font-headline text-[18px] font-semibold capitalize">
+                  {rule.action_type.replace("_", " ")}
+                </h2>
+                <span className="px-3 py-1 rounded-full bg-success-container text-on-success-container font-mono text-[12px] font-semibold">
+                  {rule.base_points} base pts
+                </span>
+              </div>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-[13px] font-semibold text-light-on-surface-variant">Base points</span>
+                <input
+                  type="number"
+                  min={0}
+                  value={rule.base_points}
+                  onChange={(e) => {
+                    const next = [...draft];
+                    next[idx] = { ...rule, base_points: Number(e.target.value) };
+                    setDraft(next);
+                  }}
+                  className="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 text-[14px] font-mono"
+                />
+              </label>
+
+              <label className="flex flex-col gap-1.5">
+                <span className="font-label text-[13px] font-semibold text-light-on-surface-variant">Required proof</span>
+                <input
+                  type="text"
+                  value={rule.required_proof}
+                  onChange={(e) => {
+                    const next = [...draft];
+                    next[idx] = { ...rule, required_proof: e.target.value };
+                    setDraft(next);
+                  }}
+                  className="rounded-xl bg-light-surface-container-low border border-light-outline-variant px-3.5 py-2 text-[14px]"
+                />
+              </label>
+
+              <label className="flex items-center justify-between pt-1 cursor-pointer">
+                <span className="font-label text-[13px] text-light-on-surface">Auto Tier-2 SHA-256 hash check</span>
+                <input
+                  type="checkbox"
+                  checked={rule.auto_tier2_hash_check}
+                  onChange={(e) => {
+                    const next = [...draft];
+                    next[idx] = { ...rule, auto_tier2_hash_check: e.target.checked };
+                    setDraft(next);
+                  }}
+                  className="h-4 w-4 accent-light-primary"
+                />
+              </label>
+            </article>
+          ))}
+        </div>
+      )}
+    </AdminShell>
   );
 }

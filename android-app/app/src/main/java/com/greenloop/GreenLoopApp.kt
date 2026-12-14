@@ -8,6 +8,7 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class GreenLoopApp : Application(), Configuration.Provider {
+
     @Inject
     lateinit var workerFactory: HiltWorkerFactory
 

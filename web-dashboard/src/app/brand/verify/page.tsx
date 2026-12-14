@@ -1,156 +1,184 @@
-'use client';
+"use client";
 
-import { useCallback, useEffect, useState } from 'react';
-import { BrandShell } from '@/components/BrandShell';
-import { API_BASE, apiFetch } from '@/lib/api';
+import React, { useState } from "react";
+import { AdminShell } from "@/components/AdminShell";
+import { useGreenLoop } from "@/lib/greenloop-context";
 
-interface QueueItem {
-  event_id: string;
-  anon_consumer_ref: string;
-  product_name: string;
-  qr_code: string;
-  action_type: string;
-  status: string;
-  verification_tier: number;
-  co2e_kg: number;
-  points_awarded: number;
-  proof_hash: string | null;
-  proof_signed_url: string | null;
-  created_at: string;
-}
+export default function BrandVerificationQueuePage() {
+  const { queue, reviewEvent } = useGreenLoop();
+  const [selectedId, setSelectedId] = useState<string>(queue[0]?.event_group_id || "");
+  const [rejectReason, setRejectReason] = useState("");
+  const [showRejectModal, setShowRejectModal] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
 
-export default function BrandVerifyPage() {
-  const [items, setItems] = useState<QueueItem[]>([]);
-  const [selected, setSelected] = useState<QueueItem | null>(null);
-  const [reason, setReason] = useState('');
-  const [message, setMessage] = useState<string | null>(null);
+  const visibleQueue = queue.filter((q) => q.status === "pending" || q.status === "flagged");
+  const selected = queue.find((q) => q.event_group_id === selectedId) || visibleQueue[0] || queue[0];
 
-  const load = useCallback(async () => {
-    const res = await apiFetch<{ items: QueueItem[] }>('/brand/verification-queue');
-    setItems(res.items);
-    setSelected((prev) => res.items.find((i) => i.event_id === prev?.event_id) || res.items[0] || null);
-  }, []);
-
-  useEffect(() => {
-    load().catch((e) => setMessage(e instanceof Error ? e.message : 'Failed to load queue'));
-  }, [load]);
-
-  async function decide(decision: 'approve' | 'reject') {
+  const handleApprove = async () => {
     if (!selected) return;
-    await apiFetch(`/brand/verification-queue/${selected.event_id}`, {
-      method: 'POST',
-      body: JSON.stringify({ decision, reason }),
-    });
-    setMessage(decision === 'approve' ? 'Confirmed as Tier 3 brand-verified.' : 'Event rejected and points reversed.');
-    setReason('');
-    await load();
-  }
+    await reviewEvent(selected.event_group_id, "verified", "Tier 3 brand confirmation", true);
+    setToast(`${selected.event_code} confirmed at Tier 3 (1.00×)`);
+  };
+
+  const handleReject = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selected || !rejectReason.trim()) return;
+    await reviewEvent(selected.event_group_id, "rejected", rejectReason.trim(), false);
+    setShowRejectModal(false);
+    setRejectReason("");
+    setToast(`${selected.event_code} rejected with reason logged`);
+  };
 
   return (
-    <BrandShell
+    <AdminShell
+      portal="brand"
       title="Verification queue"
-      subtitle="Approve (Tier 3) or reject consumer proofs via expiring signed URLs"
+      subtitle="Review EXIF-stripped proof photos for Tier 3 confirmation"
+      headerAction={
+        selected && (selected.status === "pending" || selected.status === "flagged") ? (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowRejectModal(true)}
+              className="px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-error font-label text-[13px] font-semibold hover:bg-light-error-container"
+            >
+              Reject with reason
+            </button>
+            <button
+              type="button"
+              onClick={handleApprove}
+              className="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-[13px] font-semibold hover:bg-light-primary-container"
+            >
+              Approve selected
+            </button>
+          </div>
+        ) : null
+      }
     >
-      {message && (
-        <div className="rounded-xl bg-success-container text-on-success-container px-4 py-3 text-sm font-label">
-          {message}
+      {toast && (
+        <div className="rounded-xl bg-success-container text-on-success-container px-4 py-3 font-label text-[13px] font-semibold flex items-center justify-between">
+          <span>{toast}</span>
+          <button type="button" onClick={() => setToast(null)} className="underline">Dismiss</button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-        <section className="lg:col-span-2 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden">
-          {items.length === 0 ? (
-            <div className="p-6 text-sm text-light-on-surface-variant">No events awaiting Tier 3 review.</div>
-          ) : (
-            items.map((item) => (
-              <button
-                key={item.event_id}
-                type="button"
-                onClick={() => setSelected(item)}
-                className={`w-full text-left p-4 flex items-center justify-between hover:bg-light-surface-container-low ${
-                  selected?.event_id === item.event_id ? 'bg-light-surface-container' : ''
-                }`}
-              >
-                <div>
-                  <div className="font-title text-sm font-semibold">{item.product_name}</div>
-                  <div className="text-xs text-light-on-surface-variant">
-                    {item.anon_consumer_ref} • {item.action_type} • Tier {item.verification_tier}
-                  </div>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-mono text-xs">
-                  {item.status}
-                </span>
-              </button>
-            ))
-          )}
-        </section>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="bg-light-surface-container-low border-b border-light-outline-variant font-label text-[12px] text-light-on-surface-variant">
+                <th className="p-3.5">Event</th>
+                <th className="p-3.5">Product</th>
+                <th className="p-3.5">Hash check</th>
+                <th className="p-3.5">Est. CO2e</th>
+                <th className="p-3.5">Status</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-light-outline-variant text-[14px]">
+              {queue.map((item) => {
+                const isSelected = selected?.event_group_id === item.event_group_id;
+                return (
+                  <tr
+                    key={item.event_id}
+                    onClick={() => setSelectedId(item.event_group_id)}
+                    className={`cursor-pointer transition-colors ${
+                      isSelected ? "bg-light-surface-container" : "hover:bg-light-surface-container-low"
+                    }`}
+                  >
+                    <td className="p-3.5 font-semibold text-light-on-surface">
+                      <span className="capitalize">{item.action_type.replace("_", " ")}</span>{" "}
+                      <span className="font-mono text-[12px] text-light-on-surface-variant">{item.event_code}</span>
+                    </td>
+                    <td className="p-3.5 text-light-on-surface">{item.product_name}</td>
+                    <td className="p-3.5">
+                      <span
+                        className={`px-2.5 py-0.5 rounded-full font-label text-[12px] font-medium ${
+                          item.status === "flagged"
+                            ? "bg-warning-container text-on-warning-container"
+                            : "bg-success-container text-on-success-container"
+                        }`}
+                      >
+                        {item.status === "flagged" ? "Needs review" : "Proof OK"}
+                      </span>
+                    </td>
+                    <td className="p-3.5 font-mono text-[13px] tabular-nums">{item.co2e_saved_kg} kg</td>
+                    <td className="p-3.5 font-label text-[12px] uppercase font-semibold text-light-on-surface-variant">
+                      {item.status}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
 
-        <section className="lg:col-span-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-4">
-          <h2 className="font-headline text-lg font-semibold">Proof preview</h2>
+        <aside className="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-5 flex flex-col gap-4">
+          <div className="flex items-center justify-between">
+            <h2 className="font-headline text-[18px] font-semibold text-light-on-surface">Proof preview</h2>
+            <span className="font-mono text-[12px] text-light-on-surface-variant">{selected?.event_code}</span>
+          </div>
+
           {selected ? (
             <>
-              <div className="grid grid-cols-2 gap-3 text-sm">
-                <div>
-                  <span className="text-xs text-light-on-surface-variant block">Consumer ref</span>
-                  <span className="font-mono font-semibold">{selected.anon_consumer_ref}</span>
-                </div>
-                <div>
-                  <span className="text-xs text-light-on-surface-variant block">Current CO2e / Points</span>
-                  <span className="font-mono font-semibold">
-                    {selected.co2e_kg.toFixed(3)} kg • {selected.points_awarded} pts
-                  </span>
-                </div>
+              <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col items-center justify-center text-center gap-2 min-h-[160px]">
+                <span className="material-symbols-outlined text-[40px] text-light-primary">verified_user</span>
+                <span className="font-label text-[13px] font-semibold text-light-on-surface">
+                  EXIF &amp; GPS metadata stripped on device
+                </span>
+                <span className="font-mono text-[11px] text-light-on-surface-variant break-all">
+                  SHA-256: {selected.proof_sha256 || "n/a"}
+                </span>
               </div>
 
-              {selected.proof_signed_url ? (
-                <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3">
-                  <img
-                    src={`${API_BASE}${selected.proof_signed_url}`}
-                    alt="Consumer proof"
-                    className="max-h-64 rounded-md object-contain mx-auto"
-                  />
-                  {selected.proof_hash && (
-                    <div className="font-mono text-xs text-light-on-surface-variant mt-2 break-all">
-                      SHA-256: {selected.proof_hash}
-                    </div>
-                  )}
+              <div className="flex flex-col gap-2 text-[13px]">
+                <div className="flex justify-between">
+                  <span className="text-light-on-surface-variant">Product SKU</span>
+                  <span className="font-mono font-medium">{selected.product_sku}</span>
                 </div>
-              ) : (
-                <div className="rounded-lg bg-light-surface-container-low p-4 text-sm text-light-on-surface-variant">
-                  No media proof uploaded yet (self-reported / pending).
+                <div className="flex justify-between">
+                  <span className="text-light-on-surface-variant">Current Tier</span>
+                  <span className="font-semibold">Tier {selected.tier}</span>
                 </div>
-              )}
-
-              <input
-                type="text"
-                value={reason}
-                onChange={(e) => setReason(e.target.value)}
-                placeholder="Optional note or required rejection reason"
-                className="rounded-md border border-light-outline-variant bg-light-surface-container-low px-3 py-2 text-sm"
-              />
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => decide('approve')}
-                  className="px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-sm font-semibold"
-                >
-                  Approve (Tier 3)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => decide('reject')}
-                  className="px-5 py-2.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-sm font-semibold"
-                >
-                  Reject
-                </button>
+                <div className="flex justify-between">
+                  <span className="text-light-on-surface-variant">Calculated CO2e</span>
+                  <span className="font-mono font-semibold text-success">{selected.co2e_saved_kg} kg</span>
+                </div>
+                {selected.flag_reason && (
+                  <div className="rounded-xl bg-warning-container text-on-warning-container p-3 text-[12px] font-medium mt-1">
+                    {selected.flag_reason}
+                  </div>
+                )}
               </div>
             </>
           ) : (
-            <p className="text-sm text-light-on-surface-variant">Select an item from the queue.</p>
+            <p className="text-[14px] text-light-on-surface-variant">Select an event to inspect proof metadata.</p>
           )}
-        </section>
+        </aside>
       </div>
-    </BrandShell>
+
+      {showRejectModal && (
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center p-4 z-50">
+          <form onSubmit={handleReject} className="bg-light-surface-container-lowest rounded-2xl p-6 max-w-md w-full border border-light-outline-variant flex flex-col gap-4">
+            <h3 className="font-headline text-[18px] font-semibold">Reject proof {selected?.event_code}</h3>
+            <textarea
+              required
+              rows={3}
+              placeholder="Explain why the proof was rejected (shown to consumer)..."
+              value={rejectReason}
+              onChange={(e) => setRejectReason(e.target.value)}
+              className="w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant p-3 text-[14px]"
+            />
+            <div className="flex justify-end gap-2">
+              <button type="button" onClick={() => setShowRejectModal(false)} className="px-4 py-2 rounded-full border border-light-outline-variant text-[13px] font-semibold">
+                Cancel
+              </button>
+              <button type="submit" className="px-4 py-2 rounded-full bg-light-error text-light-on-error text-[13px] font-semibold">
+                Confirm reject
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
+    </AdminShell>
   );
 }
